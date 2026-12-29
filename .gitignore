@@ -1,0 +1,25 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / temp artifacts
+__pycache__/
+*.pyc
+*.log
+tmp/
+
+# Private hosting metadata & heavy raw source artwork (kept local only)
+.openai/
+artwork-original/
+
+# Ignore stray root media while keeping curated repo assets & webp illustrations
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.mov
+!assets/*.png
+!dist/images/**/*.webp
+!docs/images/**/*.webp

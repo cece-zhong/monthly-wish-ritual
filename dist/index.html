@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f0e3">
+  <meta name="description" content="Explore Cece's playful pile of twelve personal wishes.">
+  <title>Cece's Wishlist</title>
+  <link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Cece's Wishlist, back to top"><span class="brand-star">✳</span> little wish club</a>
+      <nav aria-label="Main navigation"><a href="#all-gifts">All gifts</a><a href="#my-records">My requests</a><button id="open-customizer" class="nav-button" type="button">Customize</button></nav>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="main-title">
+        <div class="hero-heading"><p class="eyebrow">Twelve little things, one happy ritual</p><h1 id="main-title" aria-label="CECE'S WISHLIST"><span aria-hidden="true">CECE’S</span><span aria-hidden="true">WISHLIST<span class="title-dot">.</span></span></h1></div>
+        <div class="pile-frame"><div id="gift-pile" class="gift-pile" aria-label="A playful pile of twelve gifts"></div><div class="pile-shadow" aria-hidden="true"></div><div class="scribble scribble-right" aria-hidden="true">one wish<br>at a time ↗</div></div>
+        <div class="hero-actions"><button id="rain-again" class="pill-button" type="button"><span aria-hidden="true">↻</span> Rain Again</button><a class="text-link" href="#all-gifts">Explore All Gifts <span aria-hidden="true">↗</span></a></div>
+        <div id="opening-note" class="opening-note" role="status"></div>
+      </section>
+      <section id="all-gifts" class="catalog section-block" aria-labelledby="catalog-title"><div class="section-top"><div><p class="eyebrow">The collection</p><h2 id="catalog-title">All twelve wishes</h2></div><p>Every little thing has a story. Pick one to peek inside.</p></div><div id="gift-list" class="gift-list"></div></section>
+      <section id="my-records" class="records section-block" aria-labelledby="records-title"><div class="section-top"><div><p class="eyebrow">Your gift journal</p><h2 id="records-title">My requests</h2></div><p>See what you requested each month. A request does not mean the gift has arrived; mark it Received when it does.</p></div><div id="record-summary" class="record-summary" aria-label="Request summary"></div><div class="record-toolbar"><label for="month-filter">Show requests from</label><select id="month-filter" aria-label="Browse requests by month"></select></div><div id="record-list" class="record-list" aria-live="polite"></div></section>
+    </main>
+    <footer><span>Made for tiny moments of anticipation.</span><span aria-hidden="true">✳</span></footer>
+  </div>
+  <dialog id="gift-dialog" class="gift-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><button class="close-button" type="button" data-close="gift-dialog" aria-label="Close gift details">×</button><div id="detail-art" class="detail-art"></div><div class="detail-copy"><p class="eyebrow">A little wish <span id="detail-number"></span></p><h2 id="detail-title"></h2><p id="detail-story" class="detail-story"></p><div id="detail-status" class="detail-status"></div><p id="detail-hint" class="detail-hint"></p><div class="detail-actions"><button id="request-button" class="primary-button" type="button">Request This Gift</button><button id="edit-wish-button" class="pill-button edit-wish-button" type="button">Edit Wish</button></div></div></div></dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><div class="confirm-inner"><button class="close-button" type="button" data-close="confirm-dialog" aria-label="Close confirmation">×</button><span class="confirm-sparkle" aria-hidden="true">✳</span><p class="eyebrow">One little wish</p><h2 id="confirm-title">Request this gift?</h2><p id="confirm-copy"></p><div class="confirm-actions"><button class="pill-button" type="button" data-close="confirm-dialog">Not Yet</button><button id="confirm-request" class="primary-button" type="button">Confirm Request</button></div></div></dialog>
+  <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+    <div class="edit-inner">
+      <button class="close-button" type="button" data-close="edit-dialog" aria-label="Close wish customizer">×</button>
+      <p class="eyebrow">Make it yours</p>
+      <h2 id="edit-title">Customize a wish</h2>
+      <p class="edit-lead">Swap any illustration, rename a wish, or write your own story. Changes are saved locally in your browser without affecting request records.</p>
+      <form id="edit-form" class="edit-form">
+        <label class="edit-field">
+          <span>Choose wish</span>
+          <select id="edit-gift-select" aria-label="Choose a wish to edit"></select>
+        </label>
+        <div class="edit-preview-row">
+          <div id="edit-preview" class="edit-preview-box" aria-label="Wish illustration preview"></div>
+          <div class="edit-image-controls">
+            <label class="pill-button upload-button" for="edit-image-file">Upload Image</label>
+            <input id="edit-image-file" type="file" accept="image/png,image/webp,image/jpeg,image/gif,image/svg+xml" hidden>
+            <input id="edit-image-url" type="url" placeholder="Or paste an image URL (https://...)" autocomplete="off">
+            <button id="reset-image-button" class="inline-reset" type="button">Use original illustration</button>
+          </div>
+        </div>
+        <label class="edit-field">
+          <span>Wish title</span>
+          <input id="edit-name" type="text" maxlength="80" required>
+        </label>
+        <label class="edit-field">
+          <span>Wish story</span>
+          <textarea id="edit-story" rows="4" maxlength="500" required></textarea>
+        </label>
+        <div class="edit-actions">
+          <button id="save-edit" class="primary-button" type="submit">Save Changes</button>
+          <button id="reset-one-wish" class="pill-button" type="button">Reset This Wish</button>
+        </div>
+      </form>
+      <div class="edit-footer">
+        <button id="export-gifts" class="text-action" type="button">Export gifts.js ↓</button>
+        <button id="reset-all-wishes" class="text-action danger" type="button">Reset all 12 wishes</button>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/matter.min.js"></script>
+  <script type="module" src="app.js?v=12"></script>
+</body>
+</html>
