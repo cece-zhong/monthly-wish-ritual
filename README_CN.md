@@ -55,6 +55,19 @@
 
 ---
 
+## 作为 AI Agent Skill 安装使用
+
+本仓库根目录已内置标准 [`SKILL.md`](./SKILL.md)，支持在 **Antigravity、Claude Code、Codex、Cursor、OpenClaw** 等 AI 工具中直接作为 Skill 安装复用，一句话让 AI 帮你生成属于你自己的 12 件手绘心愿单网页：
+
+```bash
+npx skills add cece-zhong/monthly-wish-ritual
+```
+
+也可以直接把仓库地址 `https://github.com/cece-zhong/monthly-wish-ritual` 发给你的 AI 助手并说：
+> 「用 `monthly-wish-ritual` 这个 skill，帮我生成一个属于我自己的 12 个月交互式心愿单网页。」
+
+---
+
 ## 本地运行
 
 无需 `npm install` 或任何打包工具：
@@ -91,6 +104,7 @@ python3 -m http.server 4173 --directory docs
 
 ```text
 monthly-wish-ritual/
+├── SKILL.md           # AI Agent Skill 定义文件（支持 Antigravity / Claude Code / Codex / skills.sh）
 ├── docs/              # GitHub Pages 在线 Demo（默认英文首屏 + 右上角 中/EN 切换）
 ├── dist/              # 核心零构建静态网页源码（HTML / CSS / ES Modules / WebP 插画）
 ├── assets/            # README 与 Social Preview 精选高清实景截图

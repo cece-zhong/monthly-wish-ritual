@@ -56,6 +56,19 @@ Open [`dist/gifts.js`](./dist/gifts.js) (and [`docs/gifts.js`](./docs/gifts.js) 
 
 ---
 
+## Use as an AI Agent Skill
+
+This repository includes a standard [`SKILL.md`](./SKILL.md) so you can also install it as an **AI Agent Skill** in **Antigravity, Claude Code, Codex, Cursor, or OpenClaw** and ask your agent to build and personalize your own 12-wish interactive site for you:
+
+```bash
+npx skills add cece-zhong/monthly-wish-ritual
+```
+
+Or simply point your agent to `https://github.com/cece-zhong/monthly-wish-ritual` and say:
+> *"Use the `monthly-wish-ritual` skill to build my own 12-month interactive wishlist website."*
+
+---
+
 ## Quick Start (Local)
 
 No `npm install` or bundler needed:
@@ -92,6 +105,7 @@ Then open `http://localhost:4173/` in your browser.
 
 ```text
 monthly-wish-ritual/
+├── SKILL.md           # Agent Skill definition (Antigravity / Claude Code / Codex / skills.sh)
 ├── docs/              # GitHub Pages live demo (English default + top-right EN/中文 toggle)
 ├── dist/              # Core zero-build static web app (HTML, CSS, ES modules, WebP cutouts)
 ├── assets/            # Curated README & Social Preview screenshots
